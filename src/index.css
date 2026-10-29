@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@theme {
+  --font-pixel: "Press Start 2P", monospace;
+  --font-retro: "Pixelify Sans", cursive, sans-serif;
+  --font-cute: "Fredoka", sans-serif;
+}
+
+/* Custom Pixel Utilities & Aesthetic */
+@layer base {
+  body {
+    font-family: var(--font-cute), sans-serif;
+    background-color: #fbf7ee;
+    background-image: 
+      radial-gradient(#d6c7b2 0.75px, transparent 0.75px), 
+      radial-gradient(#d6c7b2 0.75px, #fbf7ee 0.75px);
+    background-size: 24px 24px;
+    background-position: 0 0, 12px 12px;
+    color: #27211e;
+  }
+}
+
+/* Retro Pixel Borders and Shadows */
+.pixel-box {
+  border: 3px solid #28231d;
+  box-shadow: 4px 4px 0px #28231d;
+  background-color: #ffffff;
+}
+
+.pixel-box-sm {
+  border: 2px solid #28231d;
+  box-shadow: 2px 2px 0px #28231d;
+}
+
+.pixel-box-soft {
+  border: 2px solid #4a3e35;
+  box-shadow: 3px 3px 0px rgba(74, 62, 53, 0.25);
+}
+
+.pixel-btn {
+  border: 2px solid #28231d;
+  box-shadow: 3px 3px 0px #28231d;
+  transition: all 0.08s ease-in-out;
+  cursor: pointer;
+  user-select: none;
+}
+
+.pixel-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px #28231d;
+}
+
+.pixel-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px #28231d;
+}
+
+.pixel-input {
+  border: 2px solid #28231d;
+  box-shadow: inset 2px 2px 0px rgba(0, 0, 0, 0.1);
+  outline: none;
+}
+
+.pixel-input:focus {
+  border-color: #ec4899;
+  box-shadow: inset 2px 2px 0px rgba(236, 72, 153, 0.15), 0 0 0 2px #fbcfe8;
+}
+
+/* Pixel Checkbox Custom Styling */
+.pixel-checkbox {
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border: 2px solid #28231d;
+  border-radius: 2px;
+  background-color: #fff;
+  cursor: pointer;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.1s;
+  box-shadow: 2px 2px 0px #28231d;
+}
+
+.pixel-checkbox:checked {
+  background-color: #10b981;
+}
+
+.pixel-checkbox:checked::after {
+  content: "✔";
+  color: white;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+/* Pixel Font Utility Classes */
+.font-pixel {
+  font-family: var(--font-pixel), monospace;
+}
+
+.font-retro {
+  font-family: var(--font-retro), cursive, sans-serif;
+}
+
+.font-cute {
+  font-family: var(--font-cute), sans-serif;
+}
+
+/* Cute Floating Animations */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-float {
+  animation: floatSlow 3s ease-in-out infinite;
+}
+
+/* Pixel scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1ebd9;
+  border-left: 2px solid #28231d;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #f472b6;
+  border: 2px solid #28231d;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ec4899;
+}
