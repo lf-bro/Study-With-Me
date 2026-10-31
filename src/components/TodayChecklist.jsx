@@ -27,6 +27,7 @@ export function TodayChecklist({
 }) {
   const [selectedDate, setSelectedDate] = useState(getTodayStr());
   const [selectedSubjectFilter, setSelectedSubjectFilter] = useState('ALL');
+  const [recentlyChecked, setRecentlyChecked] = useState(new Set());
 
   const todayStr = getTodayStr();
   const isViewingToday = selectedDate === todayStr;
@@ -293,6 +294,16 @@ export function TodayChecklist({
                         if (nextState) {
                           sound.playCheck();
                           triggerStudyConfetti();
+                          // Mark as recently checked for tick animation
+                          const key = `${topic.id}-${sessionIdx}`;
+                          setRecentlyChecked((prev) => new Set(prev).add(key));
+                          setTimeout(() => {
+                            setRecentlyChecked((prev) => {
+                              const next = new Set(prev);
+                              next.delete(key);
+                              return next;
+                            });
+                          }, 600);
                         } else {
                           sound.playBlip();
                         }
@@ -303,7 +314,11 @@ export function TodayChecklist({
                       }`}
                       title={isCompleted ? 'Mark unstudied' : 'Mark studied for today!'}
                     >
-                      {isCompleted ? '✔' : ''}
+                      {isCompleted ? (
+                        <span className={recentlyChecked.has(`${topic.id}-${sessionIdx}`) ? 'tick-pop inline-block' : 'inline-block'}>
+                          ✔
+                        </span>
+                      ) : ''}
                     </button>
 
                     <div>
